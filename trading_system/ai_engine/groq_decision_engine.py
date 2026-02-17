@@ -363,6 +363,101 @@ JSON FORMAT:
             logger.error(f"[GROQ AI] Sell signal error: {e}")
             return None
 
+    def evaluate_open_position(
+        self,
+        symbol: str,
+        entry_price: float,
+        current_price: float,
+        indicators: Dict,
+        hold_time_minutes: float,
+        macro_context: Dict = None,
+        side: str = 'BUY'
+    ) -> Optional[Dict]:
+        """Açık pozisyonu değerlendir (Akıllı Çıkış - Smart Exit)"""
+        if macro_context is None:
+            macro_context = {}
+        try:
+            pnl_pct = ((current_price - entry_price) / entry_price) * 100
+            if side == 'SELL':
+                pnl_pct = -pnl_pct
+
+            system_prompt = """Sen risk yönetimi uzmanı bir trading asistanısın.
+Görevin açık bir pozisyonu "Akıllı Çıkış" (Smart Exit) açısından değerlendirmek.
+TP/SL seviyelerini beklemeden, eğer piyasa koşulları veya makro veriler aleyhimize döndüyse ERKEN ÇIKIŞ (CLOSE) kararı vermelisin.
+Eğer trend hala güçlüyse ve risk yoksa POZİSYONU TUT (HOLD).
+Yanıtın SADECE JSON formatında olmalı."""
+
+            # Makro veriyi prompta ekle
+            macro_text = ""
+            if macro_context:
+                macro_text = "MAKRO EKONOMİK DURUM:\n"
+                for k, v in macro_context.items():
+                    if isinstance(v, dict) and 'effect' in v:
+                        macro_text += f"- {k}: {v.get('effect', 'N/A')}\n"
+
+            sma_trend = "SMA20 üstünde" if current_price > indicators.get('sma_20', 0) else "SMA20 altında"
+            user_message = f"""
+Coin: {symbol}
+Pozisyon Yönü: {side}
+Giriş: ${entry_price}
+Anlık: ${current_price}
+Kar/Zarar: %{pnl_pct:.2f}
+Süre: {hold_time_minutes:.1f} dakika
+
+{macro_text}
+
+TEKNİK GÖSTERGELER:
+RSI: {indicators.get('rsi', 50):.1f}
+MACD: {indicators.get('macd_line', 0):.4f} (Signal: {indicators.get('macd_signal', 0):.4f})
+Bollinger: {indicators.get('bb_upper', 0):.2f} / {indicators.get('bb_lower', 0):.2f}
+Trend (SMA): Fiyat {sma_trend}
+
+KARAR KRİTERLERİ:
+1. Trend tersine döndü mü? (Örn: Long pozisyonda fiyat SMA20 altına indi mi?)
+2. Makro veri çok mu kötü? (Örn: VIX fırladı mı?)
+3. RSI aşırı şişti mi (veya dip yaptı mı)?
+4. Momentum kaybı var mı?
+
+KARARIN NEDİR? (HOLD veya CLOSE)
+
+JSON YANIT FORMATI:
+{{
+  "action": "HOLD",
+  "confidence": 0.0,
+  "reason": "Kısa açıklama (Türkçe)"
+}}
+"""
+            response_text = self.ai._call_groq(
+                prompt=user_message,
+                system_prompt=system_prompt,
+                temperature=0.2
+            )
+
+            if not response_text:
+                return None
+
+            # Clean response
+            response_text = response_text.replace('```json', '').replace('```', '').strip()
+
+            try:
+                decision = json.loads(response_text)
+            except json.JSONDecodeError:
+                # Basit parse denemesi
+                if '"action": "CLOSE"' in response_text:
+                    decision = {"action": "CLOSE", "confidence": 0.8, "reason": "AI parse hatası ama CLOSE algılandı"}
+                else:
+                    decision = {"action": "HOLD", "confidence": 0.5, "reason": "Emin değilim (Parse hatası)"}
+
+            logger.info(
+                f"[GROQ AI] {symbol} Smart Exit: {decision.get('action')} "
+                f"(confidence: {decision.get('confidence', 0)*100:.1f}%) - {decision.get('reason', '')}"
+            )
+            return decision
+
+        except Exception as e:
+            logger.error(f"[GROQ AI] Smart Exit error for {symbol}: {e}")
+            return None
+
 
 # Test function
 if __name__ == '__main__':
@@ -388,92 +483,4 @@ if __name__ == '__main__':
             'max_positions': 5
         }
     )
-
-    def evaluate_open_position(
-        self,
-        symbol: str,
-        entry_price: float,
-        current_price: float,
-        indicators: Dict,
-        hold_time_minutes: float,
-        macro_context: Dict = {},
-        side: str = 'BUY'
-    ) -> Optional[Dict]:
-        """Açık pozisyonu değerlendir (Akıllı Çıkış - Smart Exit)"""
-        try:
-            pnl_pct = ((current_price - entry_price) / entry_price) * 100
-            if side == 'SELL':
-                pnl_pct = -pnl_pct
-
-            system_prompt = """Sen risk yönetimi uzmanı bir trading asistanısın.
-Görevin açık bir pozisyonu "Akıllı Çıkış" (Smart Exit) açısından değerlendirmek.
-TP/SL seviyelerini beklemeden, eğer piyasa koşulları veya makro veriler aleyhimize döndüyse ERKEN ÇIKIŞ (CLOSE) kararı vermelisin.
-Eğer trend hala güçlüyse ve risk yoksa POZİSYONU TUT (HOLD).
-Yanıtın SADECE JSON formatında olmalı."""
-
-            # Makro veriyi prompta ekle
-            macro_text = ""
-            if macro_context:
-                macro_text = "MAKRO EKONOMİK DURUM:\n"
-                for k, v in macro_context.items():
-                    if isinstance(v, dict) and 'effect' in v:
-                        macro_text += f"- {k}: {v.get('effect', 'N/A')}\n"
-
-            user_message = f"""
-Coin: {symbol}
-Pozisyon Yönü: {side}
-Giriş: ${entry_price}
-Anlık: ${current_price}
-Kar/Zarar: %{pnl_pct:.2f}
-Süre: {hold_time_minutes:.1f} dakika
-
-{macro_text}
-
-TEKNİK GÖSTERGELER:
-RSI: {indicators.get('rsi', 50):.1f}
-MACD: {indicators.get('macd_line', 0):.4f} (Signal: {indicators.get('macd_signal', 0):.4f})
-Bollinger: {indicators.get('bb_upper', 0):.2f} / {indicators.get('bb_lower', 0):.2f}
-Trend (SMA): Fiyat {side=='BUY' and 'SMA20 üstünde' if current_price > indicators.get('sma_20', 0) else 'SMA20 altında'}
-
-KARAR KRİTERLERİ:
-1. Trend tersine döndü mü? (Örn: Long pozisyonda fiyat SMA20 altına indi mi?)
-2. Makro veri çok mu kötü? (Örn: VIX fırladı mı?)
-3. RSI aşırı şişti mi (veya dip yaptı mı)?
-4. Momentum kaybı var mı?
-
-KARARIN NEDİR? (HOLD veya CLOSE)
-
-JSON YANIT FORMATI:
-{{
-  "action": "HOLD" veya "CLOSE",
-  "confidence": 0.0-1.0,
-  "reason": "Kısa açıklama (Türkçe)"
-}}
-"""
-            response = self.ai.generate_content(
-                prompt=user_message,
-                system_prompt=system_prompt,
-                max_tokens=150,
-                temperature=0.2 # Düşük sıcaklık = Daha rasyonel kararlar
-            )
-
-            if not response:
-                return None
-            
-            # Clean response
-            response = response.replace('```json', '').replace('```', '').strip()
-            
-            try:
-                decision = json.loads(response)
-            except:
-                # Basit parse denemesi
-                if '"action": "CLOSE"' in response:
-                    decision = {"action": "CLOSE", "confidence": 0.8, "reason": "AI parse hatası ama CLOSE algılandı"}
-                else:
-                    decision = {"action": "HOLD", "confidence": 0.5, "reason": "Emin değilim (Parse hatası)"}
-            
-            return decision
-
-        except Exception as e:
-            logger.error(f"[GROQ AI] Smart Exit error for {symbol}: {e}")
-            return None
+    print("Test decision:", decision)

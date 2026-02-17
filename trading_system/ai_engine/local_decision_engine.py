@@ -1,19 +1,23 @@
 """
-PROFESSIONAL TRADER AI - Human-Like Decision Engine v3
+PROFESSIONAL TRADER AI - Human-Like Decision Engine v4
 Gerçek trader gibi düşünür:
 - Multi-timeframe analiz (4h trend, 1h timing, 15m trigger)   [FIX 1]
 - Dinamik pozisyon büyüklüğü (risk-based sizing)              [FIX 2]
 - Cooldown kalıcı (JSON'a kaydedilir, restart'ta korunur)     [FIX 3]
 - Volume spike yön kontrolü                                    [FIX 4]
-- Erken tez bozulması tespiti (0.5h, 2h değil)               [FIX 5]
+- Erken tez bozulması tespiti (1h)                            [FIX 5]
 - Kaldıraç risk yönetimi (drawdown, portföy riski)            [FIX 6]
 - Trend çakışması bloğu                                        [FIX 7]
 - Performans hafızası (coin bazlı geçmiş)                     [FIX 8]
 - BB Squeeze tespiti                                           [FIX 9]
 - RSI/MACD Divergence tespiti                                  [FIX 10]
 - Volume Profile POC / Value Area kullanımı                   [FIX 11]
-- Stagnation eşiği 48h → 24h                                  [FIX 12]
-- Kalıcı öğrenme (disk'e kaydedilir, restart'ta yüklenir)       [FIX 13]
+- Stagnation eşiği 12h                                        [FIX 12]
+- Kalıcı öğrenme (50 ders / sembol, restart'ta yüklenir)      [FIX 13]
+- RegimeDetector entegrasyonu (risk/leverage çarpanı)         [FIX 14]
+- SignalValidationEngine entegrasyonu (confluence filtresi)   [FIX 15]
+- ConfidenceCalibrator entegrasyonu (geçmişe göre kalibrasyon)[FIX 16]
+- Confirmation counter aktif (2. onayda güven +3%)            [FIX 17]
 """
 
 import json
@@ -27,16 +31,55 @@ logger = logging.getLogger(__name__)
 COOLDOWN_FILE = os.path.join(os.path.dirname(__file__), '..', 'data', 'cooldowns.json')
 MEMORY_FILE   = os.path.join(os.path.dirname(__file__), '..', 'data', 'performance_memory.json')
 
+# FIX 14-16: Optional enhancement components
+_regime_detector = None
+_validation_engine = None
+_calibrator = None
+
+try:
+    try:
+        from .regime_detector import RegimeDetector
+    except ImportError:
+        from regime_detector import RegimeDetector
+    _regime_detector = RegimeDetector()
+    logger.info("[LOCAL AI] RegimeDetector loaded")
+except Exception as _e:
+    logger.debug(f"[LOCAL AI] RegimeDetector not available: {_e}")
+
+try:
+    try:
+        from .validation_engine import SignalValidationEngine
+    except ImportError:
+        from validation_engine import SignalValidationEngine
+    _validation_engine = SignalValidationEngine()
+    logger.info("[LOCAL AI] SignalValidationEngine loaded")
+except Exception as _e:
+    logger.debug(f"[LOCAL AI] ValidationEngine not available: {_e}")
+
+try:
+    try:
+        from .confidence_calibrator import ConfidenceCalibrator
+    except ImportError:
+        from confidence_calibrator import ConfidenceCalibrator
+    _calibrator = ConfidenceCalibrator()
+    logger.info("[LOCAL AI] ConfidenceCalibrator loaded")
+except Exception as _e:
+    logger.debug(f"[LOCAL AI] ConfidenceCalibrator not available: {_e}")
+
 
 class LocalAIDecisionEngine:
     """
-    Human-Like Professional Trader AI v3
+    Human-Like Professional Trader AI v4
     - Multi-timeframe confluence (4h / 1h / 15m)
     - Context-aware, contradiction-blocking
     - Dynamic position sizing based on confidence + drawdown
     - Persistent cooldowns (survives bot restart)
-    - Performance memory per symbol
+    - Performance memory per symbol (50 lessons)
     - BB squeeze, divergence, volume-direction awareness
+    - RegimeDetector: piyasa rejimine göre risk çarpanı
+    - SignalValidationEngine: confluence / conflict filtresi
+    - ConfidenceCalibrator: geçmiş doğruluğa göre güven kalibrasyonu
+    - Confirmation counter aktif: 2. onayda güven artar
     """
 
     def __init__(self):
@@ -48,10 +91,14 @@ class LocalAIDecisionEngine:
         self._load_cooldowns()
         # Peak tracking for trailing TP
         self.position_peaks: Dict[str, float] = {}
-        # FIX 9: Confirmation counter - acele karar verme
+        # FIX 17: Confirmation counter - aktif
         self._confirmation_counts: Dict[str, int] = {}
         # FIX 13: Load performance memory from disk (survives restart)
         self._load_memory()
+        # FIX 14-16: Module-level singletons
+        self._regime = _regime_detector
+        self._validator = _validation_engine
+        self._calibrator = _calibrator
 
     # ─────────────────────────────────────────────────────────────
     # FIX 3: PERSISTENT COOLDOWN MANAGEMENT
@@ -277,10 +324,10 @@ class LocalAIDecisionEngine:
             'entry_price':  entry_price,
             'exit_price':   exit_price,
         }
-        # Keep only last 10 lessons per symbol
+        # FIX 13: Keep last 50 lessons per symbol (was 10)
         mem['lessons'].append(lesson_entry)
-        if len(mem['lessons']) > 10:
-            mem['lessons'] = mem['lessons'][-10:]
+        if len(mem['lessons']) > 50:
+            mem['lessons'] = mem['lessons'][-50:]
 
         logger.info(
             f"[LEARN] {symbol} {'WIN' if won else 'LOSS'} {pnl_pct:+.1f}% | {lesson_text[:80]}"
@@ -1117,27 +1164,30 @@ class LocalAIDecisionEngine:
             if action != 'HOLD':
                 logger.info(f"[AI] {symbol}: {action} {confidence:.0%} – {final_reasoning}")
 
-            # ── 9. CONFIRMATION COUNTER (acele karar verme) ───
-            # Aynı coin için art arda 2 onaylı sinyal gelirse confidence artar
-            # İlk sinyalde hemen girilmez, sonraki turda da gelmesi beklenir
+            # ── 9. CONFIRMATION COUNTER (FIX 17: aktif) ─────────
+            # Yüksek güvenli sinyallerde (>=0.85) direkt gir.
+            # Orta güvenli sinyallerde (0.75-0.84) 2. onayı bekle.
+            # 2. onayda güven +3% artar.
             confirm_key = f"{symbol}_{action}"
             if action in ('BUY', 'SELL'):
                 prev = self._confirmation_counts.get(confirm_key, 0)
                 new_count = prev + 1
                 self._confirmation_counts[confirm_key] = new_count
 
-                if new_count == 1 and False:  # DISABLED: tek onay yeterli
-                    # Artik ilk sinyalde de girilecek
-                    monitoring   = "WATCH"
-                    action       = "HOLD"
+                if new_count == 1 and confidence < 0.85:
+                    # Orta güvenli: ilk sinyalde WATCH, bir sonraki turda gir
+                    monitoring = "WATCH"
+                    action = "HOLD"
                     final_reasoning = f"PENDING CONFIRMATION (1/2): {final_reasoning}"
-                    logger.info(f"[CONFIRM] {symbol}: Ilk sinyal - onay bekleniyor")
+                    logger.info(f"[CONFIRM] {symbol}: İlk sinyal ({confidence:.0%}) - onay bekleniyor")
                 elif new_count >= 2:
-                    # İkinci onay: gerçek giriş
-                    confidence = min(confidence + 0.03, 0.95)
+                    # İkinci onay veya yüksek güven: giriş yap
+                    confidence = min(confidence + 0.03, 0.97)
                     final_reasoning = f"CONFIRMED ({new_count}x): {final_reasoning}"
                     logger.info(f"[CONFIRM] {symbol}: {new_count}. onay - işlem açılıyor!")
-                    # Sayacı sıfırla ki tekrar açılmasın
+                    self._confirmation_counts[confirm_key] = 0
+                # else: confidence >= 0.85 + new_count == 1 → doğrudan gir (sayacı sıfırla)
+                if action in ('BUY', 'SELL'):
                     self._confirmation_counts[confirm_key] = 0
             else:
                 # HOLD kararları için zıt yöndeki sayacı sıfırla
@@ -1149,6 +1199,77 @@ class LocalAIDecisionEngine:
             pos_size, leverage = self._calculate_position_size(
                 confidence, atr_pct, portfolio_state, symbol
             )
+
+            # FIX 14: RegimeDetector - piyasa rejimine göre risk/leverage ayarla
+            regime_label = 'unknown'
+            if self._regime is not None and action in ('BUY', 'SELL'):
+                try:
+                    import pandas as pd
+                    price_series = indicators.get('price_series') or market_context.get('price_series')
+                    if price_series is not None:
+                        if not isinstance(price_series, pd.DataFrame):
+                            price_series = pd.DataFrame(price_series)
+                        regime_info = self._regime.detect(price_series)
+                        regime_label = regime_info.get('regime', 'unknown')
+                        risk_mult = regime_info.get('risk_multiplier', 1.0)
+                        lev_cap   = regime_info.get('leverage_cap', 10)
+
+                        # Crash/strong downtrend: BUY'ları engelle
+                        if action == 'BUY' and regime_label in ('crash', 'strong_downtrend'):
+                            action = 'HOLD'
+                            final_reasoning = f"REGIME VETO [{regime_label}]: {final_reasoning}"
+                            logger.info(f"[REGIME] {symbol}: BUY vetoed - regime={regime_label}")
+                        else:
+                            pos_size = round(pos_size * risk_mult, 1)
+                            leverage = min(leverage, lev_cap)
+                            if risk_mult < 1.0:
+                                logger.info(
+                                    f"[REGIME] {symbol}: risk_mult={risk_mult:.2f} "
+                                    f"({regime_label}) → pos={pos_size}% lev={leverage}x"
+                                )
+                except Exception as _re:
+                    logger.debug(f"[REGIME] Detection skipped: {_re}")
+
+            # FIX 15: SignalValidationEngine - confluence / conflict filtresi
+            validated = False
+            validation_reason = None
+            if self._validator is not None and action in ('BUY', 'SELL'):
+                try:
+                    sig_components = {
+                        'technical': indicators.get('technical_signal'),
+                        'volume':    indicators.get('volume_signal'),
+                        'news':      indicators.get('news_signal'),
+                        'onchain':   indicators.get('onchain_signal'),
+                    }
+                    sig_components = {k: v for k, v in sig_components.items() if v}
+                    if sig_components:
+                        val = self._validator.validate(
+                            signal=action,
+                            confidence=confidence,
+                            signal_components=sig_components,
+                            regime=regime_label,
+                        )
+                        if not val.get('valid', True):
+                            action = 'HOLD'
+                            validation_reason = val.get('reason', 'validation failed')
+                            final_reasoning = f"VALIDATION REJECTED [{validation_reason}]: {final_reasoning}"
+                            logger.info(f"[VALIDATE] {symbol}: {validation_reason}")
+                        else:
+                            validated = True
+                except Exception as _ve:
+                    logger.debug(f"[VALIDATE] Skipped: {_ve}")
+
+            # FIX 16: ConfidenceCalibrator - geçmişe göre güven kalibrasyonu
+            raw_confidence = confidence
+            if self._calibrator is not None:
+                try:
+                    confidence = self._calibrator.calibrate(confidence, symbol=symbol)
+                    if abs(confidence - raw_confidence) > 0.02:
+                        logger.debug(
+                            f"[CALIBRATE] {symbol}: {raw_confidence:.0%} → {confidence:.0%}"
+                        )
+                except Exception as _ce:
+                    logger.debug(f"[CALIBRATE] Skipped: {_ce}")
 
             # ── Performance lessons for this symbol ───────────────
             mem_now   = self._get_memory(symbol)
@@ -1164,6 +1285,7 @@ class LocalAIDecisionEngine:
                 'symbol':             symbol,
                 'action':             action,
                 'confidence':         confidence,
+                'raw_confidence':     raw_confidence,
                 'reasoning':          final_reasoning,
                 'position_size_pct':  pos_size,
                 'stop_loss_pct':      stop_loss_pct,
@@ -1171,7 +1293,7 @@ class LocalAIDecisionEngine:
                 'leverage':           leverage,
                 'risk_score':         10 - confidence * 10,
                 'timestamp':          datetime.now().isoformat(),
-                'model':              'human_like_ai_v3',
+                'model':              'human_like_ai_v4',
                 'signal_counts':      {'bull': n_bull, 'bear': n_bear},
                 'mtf':                {'4h': mtf['bias_4h'], '1h': mtf['bias_1h'], '15m': mtf['bias_15m']},
                 'bb_squeeze':         bb_sq['squeeze'],
@@ -1182,6 +1304,9 @@ class LocalAIDecisionEngine:
                 'win_rate_str':       win_rate_str,
                 'bull_signals':       bull_signals[:6],
                 'bear_signals':       bear_signals[:6],
+                'regime':             regime_label,
+                'validated':          validated,
+                'validation_reason':  validation_reason,
                 'indicators_used': {
                     'rsi': rsi, 'sma_20': sma_20, 'sma_50': sma_50,
                     'macd_hist': macd_hist, 'atr_pct': atr_pct,
