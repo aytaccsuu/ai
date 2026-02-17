@@ -1,0 +1,140 @@
+{
+  "trade_history": [
+    {
+      "symbol": "BTCUSDT",
+      "pnl_pct": 8.5,
+      "pnl_usd": 8.5,
+      "confidence": 0.88,
+      "hold_hours": 4.0,
+      "is_win": true,
+      "timestamp": "2026-02-15T22:49:16.540439"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "pnl_pct": 8.5,
+      "pnl_usd": 8.5,
+      "confidence": 0.88,
+      "hold_hours": 4.0,
+      "is_win": true,
+      "timestamp": "2026-02-15T22:49:16.542824"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "pnl_pct": 8.5,
+      "pnl_usd": 8.5,
+      "confidence": 0.88,
+      "hold_hours": 4.0,
+      "is_win": true,
+      "timestamp": "2026-02-15T22:49:16.544509"
+    },
+    {
+      "symbol": "PAXG/USDT",
+      "pnl_pct": 0.0691938024686304,
+      "pnl_usd": 0.0612365151847379,
+      "confidence": 0.0,
+      "hold_hours": 2.6932774941666664,
+      "is_win": true,
+      "timestamp": "2026-02-16T13:41:56.567493"
+    },
+    {
+      "symbol": "BCH/USDT",
+      "pnl_pct": 0.4472271914132379,
+      "pnl_usd": 0.13144007155635062,
+      "confidence": 0.0,
+      "hold_hours": 5.434657870555555,
+      "is_win": true,
+      "timestamp": "2026-02-16T16:27:33.303228"
+    },
+    {
+      "symbol": "SAGA/USDT",
+      "pnl_pct": -3.9215686274509958,
+      "pnl_usd": -0.8427450980392188,
+      "confidence": 0.0,
+      "hold_hours": 12.557981986944444,
+      "is_win": false,
+      "timestamp": "2026-02-16T23:34:15.539041"
+    },
+    {
+      "symbol": "PAXG/USDT",
+      "pnl_pct": 0.022607686613450754,
+      "pnl_usd": 0.005993297721225795,
+      "confidence": 0.95,
+      "hold_hours": 2.739834381111111,
+      "is_win": true,
+      "timestamp": "2026-02-17T02:20:29.446910"
+    },
+    {
+      "symbol": "SOMI/USDT",
+      "pnl_pct": -3.3316757831924475,
+      "pnl_usd": -0.4794281452013932,
+      "confidence": 0.0,
+      "hold_hours": 16.084564169444445,
+      "is_win": false,
+      "timestamp": "2026-02-17T03:07:51.138292"
+    },
+    {
+      "symbol": "PAXG/USDT",
+      "pnl_pct": 0.8999869944076047,
+      "pnl_usd": 0.24533645467551304,
+      "confidence": 0.95,
+      "hold_hours": 1.6142038427777778,
+      "is_win": true,
+      "timestamp": "2026-02-17T03:58:01.610021"
+    },
+    {
+      "symbol": "ENSO/USDT",
+      "pnl_pct": -1.5017667844523082,
+      "pnl_usd": -0.18066254416961267,
+      "confidence": 0.8610000000000001,
+      "hold_hours": 4.1998763694444445,
+      "is_win": false,
+      "timestamp": "2026-02-17T07:23:08.513228"
+    },
+    {
+      "symbol": "PAXG/USDT",
+      "pnl_pct": 0.2301612342143394,
+      "pnl_usd": 0.06587214523214394,
+      "confidence": 0.95,
+      "hold_hours": 12.187737029166666,
+      "is_win": true,
+      "timestamp": "2026-02-17T16:10:00.564417"
+    },
+    {
+      "symbol": "DYM/USDT",
+      "pnl_pct": -2.531645569620253,
+      "pnl_usd": -0.2881012658227848,
+      "confidence": 0.8540000000000001,
+      "hold_hours": 12.173995634444445,
+      "is_win": false,
+      "timestamp": "2026-02-17T16:10:02.349544"
+    },
+    {
+      "symbol": "CITY/USDT",
+      "pnl_pct": 0.15923566878980905,
+      "pnl_usd": 0.049283439490445904,
+      "confidence": 0.0,
+      "hold_hours": 34.48735730111111,
+      "is_win": true,
+      "timestamp": "2026-02-17T21:30:26.069876"
+    },
+    {
+      "symbol": "BERA/USDT",
+      "pnl_pct": -2.823179791976228,
+      "pnl_usd": -0.3418870728083212,
+      "confidence": 0.865,
+      "hold_hours": 6.381158360000001,
+      "is_win": false,
+      "timestamp": "2026-02-17T22:36:21.914243"
+    }
+  ],
+  "consecutive_wins": 0,
+  "consecutive_losses": 1,
+  "peak_capital": 300.0,
+  "current_capital": 261.3363377978191,
+  "min_confidence": 0.81,
+  "kelly_fraction": 0.062,
+  "base_leverage": 2,
+  "tp_multiplier": 3.0,
+  "max_positions": 4,
+  "_updated_at": "2026-02-17T22:36:21.915243"
+}

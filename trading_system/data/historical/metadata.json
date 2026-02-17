@@ -1,0 +1,12 @@
+{
+  "symbol": "BTC/USDT",
+  "timeframe": "1h",
+  "total_records": 17521,
+  "start_date": "2024-01-30 23:28:41.676416",
+  "end_date": "2026-01-29 23:28:41.676416",
+  "start_price": 42085.43,
+  "end_price": 61303.83,
+  "high": 67417.82,
+  "low": 31649.31,
+  "avg_volume": 549.3558193025513
+}

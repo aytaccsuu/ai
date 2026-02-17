@@ -1,0 +1,1 @@
+Error: 'ServiceManagerApp' object has no attribute 'log_queues'

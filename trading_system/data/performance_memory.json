@@ -1,0 +1,1128 @@
+{
+  "BTC/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ETH/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "SOL/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "XRP/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "DOGE/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "PEPE/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "BNB/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ZAMA/USDT": {
+    "total_wins": 2,
+    "total_losses": 0,
+    "win_streak": 2,
+    "loss_streak": 0,
+    "lessons": [
+      {
+        "timestamp": "2026-02-15T17:50:22.960493",
+        "side": "SELL",
+        "pnl_pct": 16.43,
+        "hold_hours": 2.5,
+        "exit_reason": "DYNAMIC TP (SHORT): Peak +5.2% -> Dropped 1.9%",
+        "confidence": 0.8270000000000001,
+        "signals": {
+          "bull": 2,
+          "bear": 5
+        },
+        "mtf": {
+          "4h": "BULL",
+          "1h": "BEAR",
+          "15m": "BEAR"
+        },
+        "won": true,
+        "lesson": "✅ Held 2h, closed +16.4% | ✅ Strong signal count contributed to win",
+        "entry_price": 0.0213,
+        "exit_price": 0.0206
+      }
+    ]
+  },
+  "SUI/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ADA/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "TAO/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "UNI/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "PENGU/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "KITE/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "LINK/USDT": {
+    "total_wins": 2,
+    "total_losses": 0,
+    "win_streak": 2,
+    "loss_streak": 0,
+    "lessons": [
+      {
+        "timestamp": "2026-02-15T15:56:28.000903",
+        "side": "SELL",
+        "pnl_pct": 25.33,
+        "hold_hours": 4.2,
+        "exit_reason": "AI: THESIS INVALIDATED (2 signals): BB lower breach, Fib bounce",
+        "confidence": 0.8910000000000001,
+        "signals": {
+          "bull": 3,
+          "bear": 7
+        },
+        "mtf": {
+          "4h": "BULL",
+          "1h": "BEAR",
+          "15m": "BEAR"
+        },
+        "won": true,
+        "lesson": "✅ Held 4h, closed +25.3% | ✅ Strong signal count contributed to win",
+        "entry_price": 9.08,
+        "exit_price": 8.85
+      }
+    ]
+  },
+  "ASTER/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "HBAR/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "AVAX/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "NEAR/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ZEC/USDT": {
+    "total_wins": 0,
+    "total_losses": 9,
+    "win_streak": 0,
+    "loss_streak": 9,
+    "lessons": [
+      {
+        "timestamp": "2026-02-15T11:04:36.493747",
+        "side": "BUY",
+        "pnl_pct": -9.03,
+        "hold_hours": 372.9,
+        "exit_reason": "STOP LOSS @ $309.3100",
+        "confidence": 0.0,
+        "signals": {},
+        "mtf": {},
+        "won": false,
+        "lesson": "Stop loss hit at -9.0% | ⚠️ Low confidence entry (0%) — skip borderline setups | ⚠️ Weak signal imbalance (0B/0S) — wait for clearer setup",
+        "entry_price": 340.0,
+        "exit_price": 309.31
+      },
+      {
+        "timestamp": "2026-02-15T11:34:41.624486",
+        "side": "BUY",
+        "pnl_pct": -10.56,
+        "hold_hours": 373.4,
+        "exit_reason": "STOP LOSS @ $303.9600",
+        "confidence": 0.0,
+        "signals": {},
+        "mtf": {},
+        "won": false,
+        "lesson": "Stop loss hit at -10.6% | ⚠️ Low confidence entry (0%) — skip borderline setups | ⚠️ Weak signal imbalance (0B/0S) — wait for clearer setup",
+        "entry_price": 340.0,
+        "exit_price": 304.09
+      },
+      {
+        "timestamp": "2026-02-15T22:04:57.653358",
+        "side": "BUY",
+        "pnl_pct": -13.25,
+        "hold_hours": 383.9,
+        "exit_reason": "STOP LOSS @ $294.9600",
+        "confidence": 0.0,
+        "signals": {},
+        "mtf": {},
+        "won": false,
+        "lesson": "Stop loss hit at -13.2% | ⚠️ Low confidence entry (0%) — skip borderline setups | ⚠️ Weak signal imbalance (0B/0S) — wait for clearer setup",
+        "entry_price": 340.0,
+        "exit_price": 294.96
+      }
+    ]
+  },
+  "PUMP/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "PAXG/USDT": {
+    "total_wins": 10,
+    "total_losses": 0,
+    "win_streak": 10,
+    "loss_streak": 0,
+    "lessons": [
+      {
+        "timestamp": "2026-02-15T22:36:56.839192",
+        "side": "BUY",
+        "pnl_pct": 2.26,
+        "hold_hours": 384.5,
+        "exit_reason": "AI: THESIS INVALIDATED (2 signals): MACD bearish cross, bearish FVG",
+        "confidence": 0.0,
+        "signals": {},
+        "mtf": {},
+        "won": true,
+        "lesson": "✅ Held 384h, closed +2.3%",
+        "entry_price": 4916.3,
+        "exit_price": 5027.17
+      },
+      {
+        "timestamp": "2026-02-16T13:41:56.607541",
+        "side": "SELL",
+        "pnl_pct": 0.07,
+        "hold_hours": 2.7,
+        "exit_reason": "AI: THESIS INVALIDATED (2 signals): MACD bullish cross, Fib bounce",
+        "confidence": 0.0,
+        "signals": {},
+        "mtf": {},
+        "won": true,
+        "lesson": "✅ Held 3h, closed +0.1%",
+        "entry_price": 5014.9,
+        "exit_price": 5011.43
+      },
+      {
+        "timestamp": "2026-02-17T02:20:29.455244",
+        "side": "SELL",
+        "pnl_pct": 0.02,
+        "hold_hours": 2.7,
+        "exit_reason": "AI: THESIS INVALIDATED (2 signals): MACD bullish cross, Fib bounce",
+        "confidence": 0.95,
+        "signals": {
+          "bull": 6,
+          "bear": 7
+        },
+        "mtf": {
+          "4h": "BEAR",
+          "1h": "BEAR",
+          "15m": "BEAR"
+        },
+        "won": true,
+        "lesson": "✅ Held 3h, closed +0.0% | ✅ Strong signal count contributed to win | ✅ 4h MTF aligned — contributed to win",
+        "entry_price": 4998.3,
+        "exit_price": 4997.17
+      },
+      {
+        "timestamp": "2026-02-17T03:58:01.664544",
+        "side": "SELL",
+        "pnl_pct": 0.9,
+        "hold_hours": 1.6,
+        "exit_reason": "AI: THESIS INVALIDATED (2 signals): RSI oversold 19, BB lower breach",
+        "confidence": 0.95,
+        "signals": {
+          "bull": 6,
+          "bear": 8
+        },
+        "mtf": {
+          "4h": "BEAR",
+          "1h": "BEAR",
+          "15m": "BEAR"
+        },
+        "won": true,
+        "lesson": "✅ Quick win +0.9% in 1.6h | ✅ Strong signal count contributed to win | ✅ 4h MTF aligned — contributed to win",
+        "entry_price": 4997.85,
+        "exit_price": 4952.87
+      },
+      {
+        "timestamp": "2026-02-17T16:10:00.571955",
+        "side": "SELL",
+        "pnl_pct": 0.23,
+        "hold_hours": 12.2,
+        "exit_reason": "AI: THESIS INVALIDATED (2 signals): MACD bullish cross, Fib bounce",
+        "confidence": 0.95,
+        "signals": {
+          "bull": 5,
+          "bear": 9
+        },
+        "mtf": {
+          "4h": "BEAR",
+          "1h": "BEAR",
+          "15m": "BEAR"
+        },
+        "won": true,
+        "lesson": "✅ Held 12h, closed +0.2% | ✅ Strong signal count contributed to win | ✅ 4h MTF aligned — contributed to win",
+        "entry_price": 4944.36,
+        "exit_price": 4932.98
+      }
+    ]
+  },
+  "BERA/USDT": {
+    "total_wins": 0,
+    "total_losses": 2,
+    "win_streak": 0,
+    "loss_streak": 2,
+    "lessons": [
+      {
+        "timestamp": "2026-02-17T22:37:41.820643",
+        "side": "BUY",
+        "pnl_pct": -2.82,
+        "hold_hours": 6.4,
+        "exit_reason": "STOP LOSS @ $0.6540",
+        "confidence": 0.865,
+        "signals": {
+          "bull": 8,
+          "bear": 2
+        },
+        "mtf": {
+          "4h": "BULL",
+          "1h": "BULL",
+          "15m": "BEAR"
+        },
+        "won": false,
+        "lesson": "Stop loss hit at -2.8%",
+        "entry_price": 0.673,
+        "exit_price": 0.654
+      }
+    ]
+  },
+  "SEI/USDT": {
+    "total_wins": 2,
+    "total_losses": 0,
+    "win_streak": 2,
+    "loss_streak": 0,
+    "lessons": [
+      {
+        "timestamp": "2026-02-15T13:35:14.215426",
+        "side": "SELL",
+        "pnl_pct": 2.57,
+        "hold_hours": 1.9,
+        "exit_reason": "AI: THESIS INVALIDATED (2 signals): BB lower breach, Fib bounce",
+        "confidence": 0.8270000000000001,
+        "signals": {
+          "bull": 2,
+          "bear": 5
+        },
+        "mtf": {
+          "4h": "BULL",
+          "1h": "BEAR",
+          "15m": "BEAR"
+        },
+        "won": true,
+        "lesson": "✅ Quick win +2.6% in 1.9h | ✅ Strong signal count contributed to win",
+        "entry_price": 0.0777,
+        "exit_price": 0.0773
+      }
+    ]
+  },
+  "APT/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "TWT/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "BNSOL/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "TON/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "AVNT/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ALLO/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "BIO/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "FLOW/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "GALA/USDT": {
+    "total_wins": 2,
+    "total_losses": 0,
+    "win_streak": 2,
+    "loss_streak": 0,
+    "lessons": [
+      {
+        "timestamp": "2026-02-15T15:56:26.800012",
+        "side": "SELL",
+        "pnl_pct": 16.36,
+        "hold_hours": 4.2,
+        "exit_reason": "AI: THESIS INVALIDATED (2 signals): RSI oversold 21, BB lower breach",
+        "confidence": 0.8270000000000001,
+        "signals": {
+          "bull": 2,
+          "bear": 5
+        },
+        "mtf": {
+          "4h": "BULL",
+          "1h": "BEAR",
+          "15m": "BEAR"
+        },
+        "won": true,
+        "lesson": "✅ Held 4h, closed +16.4% | ✅ Strong signal count contributed to win",
+        "entry_price": 0.00428,
+        "exit_price": 0.00414
+      }
+    ]
+  },
+  "SAGA/USDT": {
+    "total_wins": 0,
+    "total_losses": 4,
+    "win_streak": 0,
+    "loss_streak": 4,
+    "lessons": [
+      {
+        "timestamp": "2026-02-16T23:35:22.360040",
+        "side": "BUY",
+        "pnl_pct": -3.92,
+        "hold_hours": 12.6,
+        "exit_reason": "AI: STOP LOSS -3.92% (limit -3.5%)",
+        "confidence": 0.0,
+        "signals": {},
+        "mtf": {},
+        "won": false,
+        "lesson": "Stop loss hit at -3.9% | ⚠️ Low confidence entry (0%) — skip borderline setups | ⚠️ Weak signal imbalance (0B/0S) — wait for clearer setup",
+        "entry_price": 0.0357,
+        "exit_price": 0.0343
+      }
+    ]
+  },
+  "RAD/USDT": {
+    "total_wins": 0,
+    "total_losses": 3,
+    "win_streak": 0,
+    "loss_streak": 3,
+    "lessons": [
+      {
+        "timestamp": "2026-02-15T17:19:07.842443",
+        "side": "SELL",
+        "pnl_pct": -18.37,
+        "hold_hours": 3.6,
+        "exit_reason": "STOP LOSS @ $0.2540",
+        "confidence": 0.8270000000000001,
+        "signals": {
+          "bull": 3,
+          "bear": 5
+        },
+        "mtf": {
+          "4h": "BULL",
+          "1h": "BEAR",
+          "15m": "BEAR"
+        },
+        "won": false,
+        "lesson": "Stop loss hit at -18.4% | ⚠️ 4h was BULL when we went SHORT — MTF conflict ignored",
+        "entry_price": 0.245,
+        "exit_price": 0.254
+      }
+    ]
+  },
+  "STG/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ZBT/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "WLFI/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "币安人生/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "DASH/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "TRUMP/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ETC/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "W/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "INJ/USDT": {
+    "total_wins": 2,
+    "total_losses": 0,
+    "win_streak": 2,
+    "loss_streak": 0,
+    "lessons": [
+      {
+        "timestamp": "2026-02-15T15:12:23.201703",
+        "side": "SELL",
+        "pnl_pct": 11.43,
+        "hold_hours": 3.5,
+        "exit_reason": "AI: THESIS INVALIDATED (2 signals): BB lower breach, Fib bounce",
+        "confidence": 0.8610000000000001,
+        "signals": {
+          "bull": 2,
+          "bear": 7
+        },
+        "mtf": {
+          "4h": "BULL",
+          "1h": "BEAR",
+          "15m": "BEAR"
+        },
+        "won": true,
+        "lesson": "✅ Held 3h, closed +11.4% | ✅ Strong signal count contributed to win",
+        "entry_price": 3.238,
+        "exit_price": 3.201
+      }
+    ]
+  },
+  "PYTH/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "OG/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "CITY/USDT": {
+    "total_wins": 2,
+    "total_losses": 0,
+    "win_streak": 2,
+    "loss_streak": 0,
+    "lessons": [
+      {
+        "timestamp": "2026-02-17T21:30:26.104858",
+        "side": "BUY",
+        "pnl_pct": 0.16,
+        "hold_hours": 34.5,
+        "exit_reason": "STOP LOSS @ $0.6290",
+        "confidence": 0.0,
+        "signals": {},
+        "mtf": {},
+        "won": true,
+        "lesson": "✅ Held 34h, closed +0.2%",
+        "entry_price": 0.628,
+        "exit_price": 0.629
+      }
+    ]
+  },
+  "ZRO/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "MOVE/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "BCH/USDT": {
+    "total_wins": 2,
+    "total_losses": 0,
+    "win_streak": 2,
+    "loss_streak": 0,
+    "lessons": [
+      {
+        "timestamp": "2026-02-16T16:27:33.312888",
+        "side": "BUY",
+        "pnl_pct": 0.45,
+        "hold_hours": 5.4,
+        "exit_reason": "STOP LOSS @ $561.5000",
+        "confidence": 0.0,
+        "signals": {},
+        "mtf": {},
+        "won": true,
+        "lesson": "✅ Held 5h, closed +0.4%",
+        "entry_price": 559.0,
+        "exit_price": 561.5
+      }
+    ]
+  },
+  "OP/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "MAGIC/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "QNT/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "PROVE/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "OM/USDT": {
+    "total_wins": 0,
+    "total_losses": 4,
+    "win_streak": 0,
+    "loss_streak": 4,
+    "lessons": [
+      {
+        "timestamp": "2026-02-15T21:58:05.227949",
+        "side": "BUY",
+        "pnl_pct": -45.3,
+        "hold_hours": 4.2,
+        "exit_reason": "AI: STOP LOSS -4.53% (limit -3.9%)",
+        "confidence": 0.8740000000000001,
+        "signals": {
+          "bull": 6,
+          "bear": 4
+        },
+        "mtf": {
+          "4h": "BULL",
+          "1h": "BEAR",
+          "15m": "BEAR"
+        },
+        "won": false,
+        "lesson": "Stop loss hit at -45.3%",
+        "entry_price": 0.0596,
+        "exit_price": 0.0569
+      }
+    ]
+  },
+  "PARTI/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "AAVE/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "EIGEN/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "S/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "VET/USDT": {
+    "total_wins": 2,
+    "total_losses": 0,
+    "win_streak": 2,
+    "loss_streak": 0,
+    "lessons": [
+      {
+        "timestamp": "2026-02-15T17:35:12.493206",
+        "side": "SELL",
+        "pnl_pct": 12.97,
+        "hold_hours": 1.3,
+        "exit_reason": "AI: THESIS INVALIDATED (2 signals): BB lower breach, Fib bounce",
+        "confidence": 0.8910000000000001,
+        "signals": {
+          "bull": 5,
+          "bear": 7
+        },
+        "mtf": {
+          "4h": "BULL",
+          "1h": "BEAR",
+          "15m": "BEAR"
+        },
+        "won": true,
+        "lesson": "✅ Quick win +13.0% in 1.3h | ✅ Strong signal count contributed to win",
+        "entry_price": 0.00848,
+        "exit_price": 0.00837
+      }
+    ]
+  },
+  "WCT/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "XPL/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "POL/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ETHFI/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "FIL/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "DOT/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "LA/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "VIRTUAL/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "SAPIEN/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "AUCTION/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "SOMI/USDT": {
+    "total_wins": 0,
+    "total_losses": 3,
+    "win_streak": 0,
+    "loss_streak": 3,
+    "lessons": [
+      {
+        "timestamp": "2026-02-17T03:09:44.528715",
+        "side": "BUY",
+        "pnl_pct": -3.33,
+        "hold_hours": 16.1,
+        "exit_reason": "STOP LOSS @ $0.1944",
+        "confidence": 0.0,
+        "signals": {},
+        "mtf": {},
+        "won": false,
+        "lesson": "Stop loss hit at -3.3% | ⚠️ Low confidence entry (0%) — skip borderline setups | ⚠️ Weak signal imbalance (0B/0S) — wait for clearer setup",
+        "entry_price": 0.2011,
+        "exit_price": 0.1944
+      }
+    ]
+  },
+  "ORDI/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "TIA/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "XLM/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "SENT/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "PNUT/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "NEIRO/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "FLOKI/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ICP/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "CAKE/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "CHZ/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "GPS/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "SKL/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "RONIN/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "GUN/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "TNSR/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "AXS/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "AR/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "OPEN/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ZKC/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ZIL/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "DUSK/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "C98/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "0G/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "BONK/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ROSE/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ME/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "WIF/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ATM/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ZK/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "ENSO/USDT": {
+    "total_wins": 0,
+    "total_losses": 5,
+    "win_streak": 0,
+    "loss_streak": 5,
+    "lessons": [
+      {
+        "timestamp": "2026-02-17T07:25:00.905548",
+        "side": "SELL",
+        "pnl_pct": -1.5,
+        "hold_hours": 4.2,
+        "exit_reason": "AI: EARLY CUT: Uptrend confirmed while short (-1.50%)",
+        "confidence": 0.8610000000000001,
+        "signals": {
+          "bull": 5,
+          "bear": 6
+        },
+        "mtf": {
+          "4h": "NEUTRAL",
+          "1h": "BULL",
+          "15m": "BULL"
+        },
+        "won": false,
+        "lesson": "Closed at -1.5% after 4.2h | ⚠️ Weak signal imbalance (5B/6S) — wait for clearer setup",
+        "entry_price": 1.132,
+        "exit_price": 1.149
+      }
+    ]
+  },
+  "MANTA/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "BREV/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "LAYER/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "DYM/USDT": {
+    "total_wins": 0,
+    "total_losses": 4,
+    "win_streak": 0,
+    "loss_streak": 4,
+    "lessons": [
+      {
+        "timestamp": "2026-02-17T16:12:30.725307",
+        "side": "BUY",
+        "pnl_pct": -2.53,
+        "hold_hours": 12.2,
+        "exit_reason": "AI: STOP LOSS -2.53% (limit -2.5%)",
+        "confidence": 0.8540000000000001,
+        "signals": {
+          "bull": 5,
+          "bear": 3
+        },
+        "mtf": {
+          "4h": "BULL",
+          "1h": "BULL",
+          "15m": "BULL"
+        },
+        "won": false,
+        "lesson": "Stop loss hit at -2.5%",
+        "entry_price": 0.0474,
+        "exit_price": 0.0462
+      }
+    ]
+  },
+  "GIGGLE/USDT": {
+    "total_wins": 0,
+    "total_losses": 2,
+    "win_streak": 0,
+    "loss_streak": 2
+  },
+  "NIL/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "TRX/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "INIT/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "LTC/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "LUNA/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  },
+  "EUL/USDT": {
+    "total_wins": 0,
+    "total_losses": 0,
+    "win_streak": 0,
+    "loss_streak": 0
+  }
+}

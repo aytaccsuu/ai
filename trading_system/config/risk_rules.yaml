@@ -1,0 +1,125 @@
+# Risk Management Rules - FINAL AUTHORITY
+# These rules CANNOT be bypassed by any component
+
+# Capital Preservation Rules
+capital_preservation:
+  # Maximum daily loss percentage
+  max_daily_loss_pct: 2.0  # 2% of total capital
+
+  # Maximum per-trade loss percentage
+  max_trade_loss_pct: 0.5  # 0.5% of total capital per trade
+
+  # Maximum total drawdown before system shutdown
+  max_total_drawdown_pct: 10.0  # 10% total drawdown = KILL SWITCH
+
+  # Minimum confidence required for trade execution
+  min_confidence_threshold: 0.70  # 70% confidence minimum
+
+# Position Management
+position_management:
+  # Maximum number of open positions
+  max_open_positions: 3
+
+  # Maximum positions per symbol
+  max_positions_per_symbol: 1
+
+  # Maximum total exposure (% of capital)
+  max_total_exposure_pct: 30.0  # Max 30% of capital at risk
+
+  # Maximum single position size (% of capital)
+  max_position_size_pct: 10.0  # Max 10% per position
+
+# Correlation & Exposure Limits
+correlation_limits:
+  # Maximum correlated positions (same direction)
+  max_correlated_positions: 2
+
+  # Correlation threshold (0.7 = 70% correlated)
+  correlation_threshold: 0.7
+
+  # Sector concentration limit
+  max_sector_exposure_pct: 50.0  # Max 50% in one sector
+
+# Volatility-Based Adjustments
+volatility_management:
+  # High volatility: reduce position size
+  high_volatility_threshold: 0.05  # 5% ATR
+  high_volatility_position_multiplier: 0.5  # Reduce to 50%
+
+  # Extreme volatility: no new trades
+  extreme_volatility_threshold: 0.10  # 10% ATR
+  extreme_volatility_trade_allowed: false
+
+# Loss Streak Protection
+loss_streak_protection:
+  # Maximum consecutive losses before pause
+  max_consecutive_losses: 3
+
+  # Pause duration after streak (minutes)
+  pause_duration_minutes: 60
+
+  # Reduce position size after 2 losses
+  reduce_after_losses: 2
+  reduction_multiplier: 0.75  # Reduce to 75%
+
+# Emergency Shutdown Rules
+emergency_shutdown:
+  # Flash crash detection (% drop in X minutes)
+  flash_crash_drop_pct: 10.0  # 10% drop
+  flash_crash_timeframe_minutes: 5
+
+  # API failure max retries
+  api_failure_max_retries: 3
+
+  # Data quality threshold
+  min_data_quality_score: 0.8  # 80% quality minimum
+
+  # No data timeout (seconds)
+  no_data_timeout_seconds: 300  # 5 minutes
+
+# Stop-Loss & Take-Profit Rules
+sl_tp_management:
+  # Stop-loss is MANDATORY
+  stop_loss_mandatory: true
+
+  # Minimum stop-loss distance (% from entry)
+  min_stop_loss_pct: 1.0  # 1% minimum
+
+  # Maximum stop-loss distance
+  max_stop_loss_pct: 3.0  # 3% maximum
+
+  # Trailing stop activation (% profit)
+  trailing_stop_activation_pct: 2.0
+  trailing_stop_distance_pct: 1.0
+
+  # Take-profit levels (at least 2 levels)
+  tp_levels_required: 2
+  min_tp1_ratio: 1.5  # At least 1.5:1 risk/reward
+  min_tp2_ratio: 2.5  # At least 2.5:1 risk/reward
+
+# Trading Hours & Restrictions
+trading_restrictions:
+  # Allow 24/7 trading
+  allow_24_7: true
+
+  # Avoid high-impact news events
+  avoid_news_events: true
+  news_blackout_minutes: 30  # 30 min before/after major news
+
+  # Weekend trading
+  allow_weekend_trading: true
+
+  # Maintenance window (if needed)
+  maintenance_window: null
+
+# Recovery Protocol
+recovery_protocol:
+  # After daily loss limit hit
+  daily_limit_reset_time: "00:00"  # UTC midnight
+
+  # After kill switch activation
+  kill_switch_recovery_manual: true  # Requires manual restart
+
+  # Gradual capital increase after losses
+  gradual_capital_increase: true
+  capital_increase_step_pct: 10.0  # Increase by 10% after recovery

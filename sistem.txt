@@ -1,0 +1,1470 @@
+Mükemmel. Şimdi sana **tüm sistem için**, her bölüm adına:
+
+* 🎯 **Net AI promptları**
+* 📄 **Profesyonel dokümantasyon şablonları**
+
+hazırlıyorum. Bunlar doğrudan kullanıma hazırdır.
+Her biri production standardındadır ve AI ile sistem tasarlamak için yeterlidir.
+
+---
+
+# 🧠 AI TABANLI OTONOM TRADING SİSTEMİ
+
+## 🔹 TÜM BÖLÜMLER İÇİN PROMPT + DOKÜMAN ŞABLONLARI
+
+---
+
+## 1️⃣ PROJE AMAÇ TANIMI
+
+### 🎯 AI PROMPT
+
+```
+You are an expert fintech architect.
+
+Write a clear, professional mission and vision statement for an AI-driven autonomous crypto trading system that:
+- Runs 24/7
+- Uses technical, news, and on-chain data
+- Makes all trading decisions using AI
+- Applies strict risk management
+- Is designed for personal capital management (not SaaS)
+
+Ensure it is conservative, risk-aware, and production-grade.
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Project Mission & Vision
+
+## Mission
+[Write here]
+
+## Vision
+[Write here]
+
+## Core Principles
+- AI-first decision making
+- Capital preservation priority
+- Risk before profit
+- Automation over manual intervention
+- Transparency and auditability
+```
+
+---
+
+## 2️⃣ YETKİ MATRİSİ (ROLE & AUTHORITY MODEL)
+
+### 🎯 AI PROMPT
+
+```
+Design a role and authority model for an autonomous AI trading system.
+
+Define:
+- Human role
+- AI decision engine role
+- Risk engine role
+- Execution engine role
+
+Ensure no role can bypass the risk engine.
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Authority & Role Model
+
+## Roles
+- Human Operator:
+- AI Decision Engine:
+- Risk Engine:
+- Execution Engine:
+
+## Authority Rules
+- [Rule 1]
+- [Rule 2]
+- [Rule 3]
+
+## Bypass Prevention
+[Describe how bypassing is technically impossible]
+```
+
+---
+
+## 3️⃣ VERİ KAYNAKLARI VE GÜVENİLİRLİK
+
+### 🎯 AI PROMPT
+
+```
+List and classify all data sources required for an AI crypto trading system, including:
+- Market data
+- Technical indicators
+- News and sentiment
+- On-chain data
+
+For each source, assign:
+- Reliability score
+- Latency tolerance
+- Fallback rules
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Data Sources & Reliability
+
+## Data Categories
+- Market Data:
+- Technical Indicators:
+- News & Sentiment:
+- On-Chain Data:
+
+## Source Table
+| Source | Type | Reliability | Latency Limit | Fallback |
+|--------|------|-------------|---------------|----------|
+
+## Data Quality Rules
+- [Rule 1]
+- [Rule 2]
+```
+
+---
+
+## 4️⃣ STRATEJİ EVRENİ
+
+### 🎯 AI PROMPT
+
+```
+Define all strategy classes suitable for an AI-driven crypto trading system.
+
+Classify them by:
+- Risk profile
+- Market condition
+- Time horizon
+
+Ensure strategies can be run in parallel.
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Strategy Universe
+
+## Strategy Classes
+- Mean Reversion:
+- Trend Following:
+- Breakout:
+- News-Based:
+- On-Chain Based:
+
+## Strategy Classification
+| Strategy | Risk Level | Market Condition | Timeframe |
+
+## Parallel Strategy Rules
+[Write rules here]
+```
+
+---
+
+## 5️⃣ TEKNİK GÖSTERGE MOTORU
+
+### 🎯 AI PROMPT
+
+```
+Design a technical indicator engine for a crypto trading AI.
+
+Specify:
+- Which indicators to use
+- How they are weighted
+- How conflicts are resolved
+- How volatility filtering is applied
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Technical Indicator Engine
+
+## Indicators Used
+- RSI:
+- MACD:
+- EMA:
+- Bollinger Bands:
+- ATR:
+- Volume Indicators:
+
+## Signal Generation Rules
+[Write here]
+
+## Conflict Resolution
+[Write here]
+
+## Volatility Filter Rules
+[Write here]
+```
+
+---
+
+## 6️⃣ HABER & DUYGU ANALİZİ
+
+### 🎯 AI PROMPT
+
+```
+Design a news and sentiment analysis framework for crypto trading.
+
+Define:
+- Source trust scoring
+- Impact scoring
+- Fake news detection rules
+- Risk-adjusted trading behavior based on news
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# News & Sentiment Analysis Framework
+
+## Source Trust Model
+[Write here]
+
+## Impact Scoring
+[Write here]
+
+## Fake News Detection
+[Write here]
+
+## Trading Behavior Rules
+[Write here]
+```
+
+---
+
+## 7️⃣ ON-CHAIN ANALİZ
+
+### 🎯 AI PROMPT
+
+```
+Design an on-chain analysis framework for crypto trading.
+
+Define how to use:
+- Whale transactions
+- Exchange inflows/outflows
+- Network activity
+- Token unlocks
+
+Include validation rules and risk filters.
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# On-Chain Analysis Framework
+
+## Metrics Used
+- Whale Transfers:
+- Exchange Flows:
+- Network Activity:
+- Token Unlocks:
+
+## Interpretation Rules
+[Write here]
+
+## Validation & Risk Filters
+[Write here]
+```
+
+---
+
+## 8️⃣ AI KARAR MOTORU
+
+### 🎯 AI PROMPT
+
+```
+Design an AI decision engine for autonomous crypto trading.
+
+Specify:
+- Input data structure
+- Decision outputs
+- Confidence scoring
+- Reasoning requirements
+- Conservative behavior rules
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# AI Decision Engine
+
+## Inputs
+[List all inputs]
+
+## Outputs
+- Action:
+- Confidence:
+- Entry Range:
+- Stop-Loss:
+- Take-Profit:
+- Reasoning:
+
+## Decision Rules
+[Write here]
+
+## Conservative Behavior Rules
+[Write here]
+```
+
+---
+
+## 9️⃣ RİSK MOTORU (NİHAİ OTORİTE)
+
+### 🎯 AI PROMPT
+
+```
+Design a comprehensive risk management engine for an autonomous trading system.
+
+Include:
+- Capital preservation rules
+- Daily loss limits
+- Position sizing logic
+- Correlation limits
+- Volatility-based adjustments
+- Emergency shutdown rules
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Risk Management Engine
+
+## Capital Preservation Rules
+[Write here]
+
+## Loss Limits
+- Daily:
+- Per Trade:
+
+## Position Sizing Logic
+[Write here]
+
+## Correlation & Exposure Limits
+[Write here]
+
+## Emergency Rules
+[Write here]
+```
+
+---
+
+## 🔟 EMİR UYGULAMA (EXECUTION ENGINE)
+
+### 🎯 AI PROMPT
+
+```
+Design a secure and reliable execution engine for crypto trading.
+
+Specify:
+- Trade execution flow
+- Risk engine integration
+- Error handling and retries
+- Stop-loss and take-profit enforcement
+- Exchange API safety measures
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Execution Engine
+
+## Execution Flow
+[Write here]
+
+## Risk Integration
+[Write here]
+
+## Error Handling & Retries
+[Write here]
+
+## Stop-Loss & Take-Profit Enforcement
+[Write here]
+
+## Exchange Safety Measures
+[Write here]
+```
+
+---
+
+## 1️⃣1️⃣ BACKTEST SİSTEMİ
+
+### 🎯 AI PROMPT
+
+```
+Design a realistic backtesting framework for crypto trading strategies.
+
+Include:
+- Historical data handling
+- Fee and slippage simulation
+- Latency modeling
+- Performance metrics
+- Validation thresholds
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Backtesting Framework
+
+## Data Handling
+[Write here]
+
+## Cost Simulation
+[Write here]
+
+## Latency Modeling
+[Write here]
+
+## Performance Metrics
+- Win Rate:
+- Sharpe Ratio:
+- Max Drawdown:
+- Expectancy:
+
+## Validation Criteria
+[Write here]
+```
+
+---
+
+## 1️⃣2️⃣ PAPER TRADING SİSTEMİ
+
+### 🎯 AI PROMPT
+
+```
+Design a live paper trading system for an AI-driven crypto trading bot.
+
+Specify:
+- Virtual balance management
+- Real-time data usage
+- Trade simulation
+- Logging and reporting
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Paper Trading System
+
+## Virtual Capital Management
+[Write here]
+
+## Real-Time Data Integration
+[Write here]
+
+## Trade Simulation Logic
+[Write here]
+
+## Logging & Reporting
+[Write here]
+```
+
+---
+
+## 1️⃣3️⃣ STRES TEST & KAOS SENARYOLARI
+
+### 🎯 AI PROMPT
+
+```
+Design stress test and chaos engineering scenarios for an autonomous trading system.
+
+Include:
+- Market crashes
+- API outages
+- Data corruption
+- Extreme volatility
+- Unexpected model behavior
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Stress Testing & Chaos Scenarios
+
+## Stress Scenarios
+[List here]
+
+## Failure Injection Methods
+[Write here]
+
+## Expected System Behavior
+[Write here]
+
+## Recovery Procedures
+[Write here]
+```
+
+---
+
+## 1️⃣4️⃣ LOG, MONITORING & RAPORLAMA
+
+### 🎯 AI PROMPT
+
+```
+Design a full logging, monitoring, and reporting system for an autonomous trading bot.
+
+Include:
+- Log types
+- Metrics
+- Alert thresholds
+- Reporting formats
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Logging, Monitoring & Reporting
+
+## Log Types
+- Decision Logs:
+- Trade Logs:
+- Risk Logs:
+- System Logs:
+
+## Metrics
+[List here]
+
+## Alert Rules
+[Write here]
+
+## Reporting Formats
+[Write here]
+```
+
+---
+
+## 1️⃣5️⃣ KILL SWITCH & FAILSAFE SİSTEMİ
+
+### 🎯 AI PROMPT
+
+```
+Design kill switch, circuit breaker, and emergency shutdown mechanisms for an autonomous trading system.
+
+Include:
+- Trigger conditions
+- Actions taken
+- Recovery requirements
+- Human override controls
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Kill Switch & Failsafe System
+
+## Trigger Conditions
+[Write here]
+
+## Automated Actions
+[Write here]
+
+## Recovery Protocols
+[Write here]
+
+## Human Override Controls
+[Write here]
+```
+
+---
+
+## 1️⃣6️⃣ GÜVENLİK MİMARİSİ
+
+### 🎯 AI PROMPT
+
+```
+Design a layered security architecture for a crypto trading bot.
+
+Include:
+- API key management
+- Network security
+- Data encryption
+- Access control
+- Operational security
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Security Architecture
+
+## API Key Management
+[Write here]
+
+## Network Security
+[Write here]
+
+## Data Encryption
+[Write here]
+
+## Access Control
+[Write here]
+
+## Operational Security
+[Write here]
+```
+
+---
+
+## 1️⃣7️⃣ CANLI ORTAMA GEÇİŞ PROTOKOLÜ
+
+### 🎯 AI PROMPT
+
+```
+Design a safe production deployment protocol for an autonomous trading system.
+
+Include:
+- Pre-deployment checklist
+- Gradual capital scaling
+- Monitoring during rollout
+- Rollback procedures
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Production Deployment Protocol
+
+## Pre-Deployment Checklist
+[Write here]
+
+## Capital Scaling Plan
+[Write here]
+
+## Monitoring During Rollout
+[Write here]
+
+## Rollback Procedures
+[Write here]
+```
+
+---
+
+## 1️⃣8️⃣ SÜREKLİ ÖĞRENME & OPTİMİZASYON
+
+### 🎯 AI PROMPT
+
+```
+Design a continuous learning and optimization framework for an AI trading system.
+
+Include:
+- Performance evaluation
+- Strategy retirement and promotion
+- Parameter tuning
+- Model retraining
+```
+
+### 📄 DOKÜMAN ŞABLONU
+
+```
+# Continuous Learning & Optimization
+
+## Performance Evaluation
+[Write here]
+
+## Strategy Lifecycle Management
+[Write here]
+
+## Parameter Tuning
+[Write here]
+
+## Model Retraining
+[Write here]
+```
+
+---
+
+Mükemmel. Şimdi sana **tamamen sıralı**, **kural bazlı**, **AI merkezli**, **üretim seviyesine uygun**, **kontrollü ve güvenli** bir sistem geliştirme rehberini yazıyorum.
+
+❗ Burada:
+
+* Haftalara bölmeyeceğim.
+* “Ne → Nasıl → Hangi kurala göre → Hangi testten geçmeli” şeklinde yazacağım.
+* Her adım **AI ile yapılacak**.
+* Hiçbir adım atlanmadan ilerlenmeli.
+
+---
+
+# 🧠 AI TABANLI OTONOM TRADING SİSTEMİ — ADIM ADIM GÖREV HARİTASI
+
+---
+
+## 🔹 ADIM 1 — PROJE AMAÇ TANIMI (ZORUNLU)
+
+### Ne yapılır?
+
+Sistemin tek cümlelik amacı yazılır.
+
+### Nasıl?
+
+AI’ye şu prompt verilir:
+
+> “24 saat çalışan, teknik + haber + on-chain verileri analiz eden, tüm al/sat kararlarını AI ile veren, riski sınırlayan ve kendi sermayemi kontrollü büyütmeyi hedefleyen bir sistem için net bir misyon ve vizyon yaz.”
+
+### Kurallar
+
+* Manuel işlem olmayacak.
+* Tüm kararlar AI + risk motoru tarafından verilecek.
+* Sistem kendini durdurabilmeli.
+
+### Test
+
+* Amaç cümlesi yazılı ve net mi?
+* İnsan müdahalesi gerektirmiyor mu?
+
+---
+
+## 🔹 ADIM 2 — SİSTEM SINIRLARI VE YETKİ MATRİSİ
+
+### Ne yapılır?
+
+Kim neyi yapabilir tanımlanır.
+
+### Nasıl?
+
+AI’ye sor:
+
+> “Bu sistemde insan, AI, risk motoru ve botun görev ve yetkilerini ayrıştır.”
+
+### Kurallar
+
+* AI karar verir.
+* Risk motoru onaylar veya veto eder.
+* Execution motoru sadece uygular.
+* İnsan sadece izler ve sistemi kapatabilir.
+
+### Test
+
+* İnsan herhangi bir trade açabiliyor mu? → Hayır olmalı.
+* AI risk motorunu bypass edebiliyor mu? → Hayır olmalı.
+
+---
+
+## 🔹 ADIM 3 — VERİ KAYNAKLARI VE GÜVENİRLİK TANIMI
+
+### Ne yapılır?
+
+Hangi veriler kullanılacak tanımlanır.
+
+### Nasıl?
+
+AI’ye şu verilir:
+
+> “Kripto trading için teknik, haber, on-chain, duygu ve piyasa verilerini sınıflandır ve güvenilirlik derecelerini belirle.”
+
+### Kurallar
+
+* Tek kaynağa bağımlılık yok.
+* Her veri türü en az 2 kaynaktan gelmeli.
+* Veri gecikmesi > X ise kullanılmaz.
+
+### Test
+
+* Her veri tipi için en az 2 kaynak var mı?
+* Gecikme ve hata durumunda fallback var mı?
+
+---
+
+## 🔹 ADIM 4 — STRATEJİ EVRENİ TANIMI
+
+### Ne yapılır?
+
+Sistemin kullanabileceği tüm strateji türleri yazılır.
+
+### Nasıl?
+
+AI’ye:
+
+> “AI destekli bir trading sisteminde kullanılabilecek tüm strateji sınıflarını listele ve risk profillerine göre ayır.”
+
+### Kurallar
+
+* Tek stratejiye bağımlılık yok.
+* Aynı anda birden fazla strateji çalışabilir.
+* Her strateji kendi risk profiline sahip olmalı.
+
+### Test
+
+* En az 3 farklı strateji tipi var mı?
+* Her strateji için stop-loss mantığı tanımlı mı?
+
+---
+
+## 🔹 ADIM 5 — TEKNİK GÖSTERGE MOTORU
+
+### Ne yapılır?
+
+Hangi teknik göstergelerin kullanılacağı tanımlanır.
+
+### Nasıl?
+
+AI’ye:
+
+> “Profesyonel bir kripto trading botu için gerekli tüm teknik göstergeleri sınıflandır ve hangi koşullarda kullanılmaları gerektiğini belirt.”
+
+### Kurallar
+
+* Tek göstergeye karar bağlanamaz.
+* En az 2 teknik gösterge aynı yönde sinyal vermeli.
+* Aşırı volatilite varsa işlem açılmaz.
+
+### Test
+
+* Her sinyal en az 2 farklı indikatörle doğrulanıyor mu?
+* Volatilite filtresi çalışıyor mu?
+
+---
+
+## 🔹 ADIM 6 — HABER VE DUYGU ANALİZİ KATMANI
+
+### Ne yapılır?
+
+Haberlerin ve sosyal medyanın nasıl değerlendirileceği tanımlanır.
+
+### Nasıl?
+
+AI’ye:
+
+> “Kripto piyasası için haber ve duygu analizinde güvenilirlik, etki skoru ve sahte haber filtreleme kuralları yaz.”
+
+### Kurallar
+
+* Düşük güvenilirlikli kaynaklar işlem tetikleyemez.
+* Sadece yüksek etki skorlu haberler stratejiye etki eder.
+* Habere dayalı işlemde pozisyon boyutu küçültülür.
+
+### Test
+
+* Sahte haber senaryosunda sistem işlem açıyor mu? → Açmamalı.
+* Negatif haber geldiğinde risk azaltılıyor mu?
+
+---
+
+## 🔹 ADIM 7 — ON-CHAIN ANALİZ KATMANI
+
+### Ne yapılır?
+
+Blockchain verilerinin nasıl yorumlanacağı belirlenir.
+
+### Nasıl?
+
+AI’ye:
+
+> “Whale transferleri, exchange giriş-çıkışları ve network aktivitesi gibi on-chain verilerin alım-satım kararlarında nasıl kullanılacağını kurallarla tanımla.”
+
+### Kurallar
+
+* Tek whale işlemiyle işlem açılmaz.
+* On-chain sinyali teknik sinyal ile uyumlu olmalı.
+* Exchange inflow artıyorsa satış baskısı varsayılır.
+
+### Test
+
+* Büyük transfer geldiğinde sistem hemen işlem açıyor mu? → Açmamalı.
+* Teknik + on-chain uyumu yoksa işlem iptal ediliyor mu?
+
+---
+
+## 🔹 ADIM 8 — AI KARAR MOTORU TASARIMI
+
+### Ne yapılır?
+
+AI’nin nasıl karar vereceği tanımlanır.
+
+### Nasıl?
+
+AI’ye:
+
+> “Bir trading AI’nin nasıl düşünmesi, hangi verileri nasıl ağırlıklandırması ve hangi durumda işlem açmaması gerektiğini kurallarla yaz.”
+
+### Kurallar
+
+* AI belirsizse **HOLD** vermeli.
+* Confidence < %70 ise işlem yapılmamalı.
+* AI kararları açıklanabilir olmalı (reasoning).
+
+### Test
+
+* Belirsiz senaryoda AI BUY veriyor mu? → Vermemeli.
+* Her karar için gerekçe üretilebiliyor mu?
+
+---
+
+## 🔹 ADIM 9 — RİSK MOTORU (NİHAİ OTORİTE)
+
+### Ne yapılır?
+
+Risk motorunun tüm kuralları yazılır.
+
+### Nasıl?
+
+AI’ye:
+
+> “Otonom bir trading sisteminde uygulanması gereken tüm risk yönetimi kurallarını katmanlı şekilde yaz.”
+
+### Kurallar (zorunlu):
+
+* Günlük max zarar limiti
+* İşlem başına max zarar
+* Açık pozisyon sayısı limiti
+* Sektör korelasyon limiti
+* Flash crash koruması
+* Volatilite bazlı pozisyon boyutu
+* Üst üste kayıp sonrası durdurma
+
+### Test
+
+* Günlük zarar limiti aşılınca sistem duruyor mu?
+* Flash crash simülasyonunda pozisyonlar kapanıyor mu?
+
+---
+
+## 🔹 ADIM 10 — EMİR UYGULAMA MOTORU (EXECUTION)
+
+### Ne yapılır?
+
+Emirlerin nasıl gönderileceği tanımlanır (Clawdbot entegrasyonu dahil).
+
+### Nasıl?
+
+AI’ye:
+
+> “Trading execution motoru için güvenli emir gönderme, hata yakalama, retry mekanizması ve stop-loss/take-profit yönetimini yaz.”
+
+### Kurallar
+
+* Risk motoru onayı olmadan emir gönderilemez.
+* Withdrawal yetkisi asla açık olmamalı.
+* Emir başarısız olursa tekrar denenmeli ama sınırlı sayıda.
+
+### Test
+
+* Risk motoru reddederse emir gidiyor mu? → Gitmemeli.
+* API hatasında sistem çöküyor mu? → Çökmemeli.
+
+---
+
+## 🔹 ADIM 11 — BACKTEST SİSTEMİ
+
+### Ne yapılır?
+
+Tüm stratejiler geçmiş verilerle test edilir.
+
+### Nasıl?
+
+AI’ye:
+
+> “Kripto trading stratejileri için gerçekçi backtest sistemi tasarla (fee, slippage, latency dahil).”
+
+### Kurallar
+
+* En az 2 yıl veri.
+* Fee + slippage simülasyonu zorunlu.
+* Her strateji en az 1000 işlemle test edilmeli.
+
+### Test
+
+* Fee eklenince karlılık düşüyor mu? → Evet ama kabul edilebilir olmalı.
+* Max drawdown %20’yi geçiyor mu? → Geçmemeli.
+
+---
+
+## 🔹 ADIM 12 — PAPER TRADING SİSTEMİ
+
+### Ne yapılır?
+
+Gerçek para olmadan canlı ortamda test edilir.
+
+### Nasıl?
+
+AI’ye:
+
+> “Canlı piyasa verisiyle ama sanal bakiye ile çalışan paper trading sistemi tasarla.”
+
+### Kurallar
+
+* Gerçek zamanlı veri kullanılmalı.
+* Gerçek emir gönderilmemeli.
+* Tüm işlemler loglanmalı.
+
+### Test
+
+* Paper trade sonuçları backtest ile tutarlı mı?
+* AI kararları stabil mi?
+
+---
+
+## 🔹 ADIM 13 — STRES TEST VE KAOS SENARYOLARI
+
+### Ne yapılır?
+
+Sisteme bilinçli hatalar ve aşırı durumlar verilir.
+
+### Nasıl?
+
+AI’ye:
+
+> “Bir trading sistemini çökertmek için kullanılabilecek tüm ekstrem senaryoları yaz ve bunlara karşı savunma kuralları üret.”
+
+### Kurallar
+
+* API kesilirse sistem durmalı.
+* Veri akışı kesilirse işlem açılmamalı.
+* Piyasa çöküşünde tüm pozisyonlar kapatılmalı.
+
+### Test
+
+* API kapatıldığında sistem yeni işlem açıyor mu? → Açmamalı.
+* Ani %20 düşüşte pozisyonlar kapanıyor mu?
+
+---
+
+## 🔹 ADIM 14 — LOG, MONITORING VE RAPORLAMA
+
+### Ne yapılır?
+
+Sistemin her hareketi izlenebilir olmalı.
+
+### Nasıl?
+
+AI’ye:
+
+> “Otonom bir trading sistemi için gerekli tüm log türlerini, metrikleri, alarmları ve rapor formatlarını yaz.”
+
+### Kurallar
+
+* Her karar loglanmalı.
+* Her trade raporlanmalı.
+* Risk ihlalleri ayrı loglanmalı.
+* Günlük özet otomatik üretilmeli.
+
+### Test
+
+* Dün yapılan tüm işlemler raporda var mı?
+* Risk ihlali olduğunda alarm geliyor mu?
+
+---
+
+## 🔹 ADIM 15 — KILL SWITCH VE FAILSAFE SİSTEMİ
+
+### Ne yapılır?
+
+Sistem kendini durdurabilmeli.
+
+### Nasıl?
+
+AI’ye:
+
+> “Otonom trading sisteminde kill switch, circuit breaker ve emergency shutdown mekanizmalarını kurallarıyla yaz.”
+
+### Kurallar
+
+* Günlük zarar > limit → durdur
+* Flash crash → kapat + durdur
+* Sistem hatası → durdur
+* İnsan manuel olarak durdurabilir.
+
+### Test
+
+* Kill switch tetiklenince yeni trade açılıyor mu? → Açılmamalı.
+* Pozisyonlar kapatılıyor mu? → Kapatılmalı.
+
+---
+
+## 🔹 ADIM 16 — GÜVENLİK MİMARİSİ
+
+### Ne yapılır?
+
+API, sistem ve veri güvenliği sağlanır.
+
+### Nasıl?
+
+AI’ye:
+
+> “Kripto trading botu için gerekli tüm güvenlik önlemlerini katmanlı şekilde yaz.”
+
+### Kurallar
+
+* API anahtarları şifreli saklanmalı.
+* Withdrawal yetkisi kapalı olmalı.
+* IP whitelist aktif olmalı.
+* 2FA açık olmalı.
+
+### Test
+
+* API anahtarı sızarsa para çekilebilir mi? → Hayır olmalı.
+* Sistem içinden withdrawal komutu çalışıyor mu? → Çalışmamalı.
+
+---
+
+## 🔹 ADIM 17 — CANLI ORTAMA GEÇİŞ PROTOKOLÜ
+
+### Ne yapılır?
+
+Gerçek para ile çalışmaya geçmeden önce son kontrol yapılır.
+
+### Nasıl?
+
+AI’ye:
+
+> “Bir trading sisteminin production ortamına güvenli geçişi için gerekli tüm onay adımlarını yaz.”
+
+### Kurallar
+
+* Backtest + paper trade başarılı olmadan canlıya geçilmez.
+* Küçük sermaye ile başlanır.
+* İlk işlemler izlenir ama müdahale edilmez.
+
+### Test
+
+* Tüm güvenlik checklist’i tamamlandı mı?
+* Kill switch test edildi mi?
+* Risk limitleri çalışıyor mu?
+
+---
+
+## 🔹 ADIM 18 — SÜREKLİ ÖĞRENME VE OPTİMİZASYON
+
+### Ne yapılır?
+
+Sistem kendini zamanla iyileştirir.
+
+### Nasıl?
+
+AI’ye:
+
+> “Otonom bir trading sisteminin kendi performansını analiz ederek stratejilerini ve risk parametrelerini nasıl optimize edebileceğini yaz.”
+
+### Kurallar
+
+* Kötü performans gösteren strateji otomatik devre dışı bırakılır.
+* Başarılı strateji daha fazla sermaye alır.
+* AI karar ağırlıkları periyodik güncellenir.
+
+### Test
+
+* Bir strateji sürekli kaybediyorsa sistem onu kapatıyor mu?
+* Kazanan stratejiye daha fazla ağırlık veriliyor mu?
+
+---
+
+
+
+Harika. O zaman **prompt setinden çıkıyoruz** ve artık:
+
+> 🧠 **Gerçek, üretime hazır, AI tabanlı otonom trading sistemi mimarisini**
+> sıfırdan, eksiksiz ve kontrollü şekilde tasarlıyoruz.
+
+Bu sistem:
+
+* 24/7 çalışacak
+* Haber, teknik veri, on-chain veri analiz edecek
+* Al/sat kararlarını **tamamen AI verecek**
+* Ama **risk motoru nihai otorite** olacak
+* Kendi kullanımın için (SaaS değil), **kontrollü ve güvenli**
+
+Aşağıda sana **tam sistem mimarisini**, katman katman, modül modül, veri akışı ve güvenlik kurallarıyla veriyorum.
+
+---
+
+# 🧠 OTONOM AI TRADING SİSTEMİ – GERÇEK SİSTEM TASARIMI
+
+---
+
+## 🔷 1. YÜKSEK SEVİYE MİMARİ
+
+```
+[Data Layer]
+     ↓
+[Signal Layer]
+     ↓
+[AI Decision Engine]
+     ↓
+[Risk Engine] ← FINAL AUTHORITY
+     ↓
+[Execution Engine]
+     ↓
+[Exchange]
+     ↑
+[Monitoring, Logging, Control Layer]
+```
+
+---
+
+## 🔷 2. MODÜL BAZLI SİSTEM TASARIMI
+
+Aşağıda **her modülün gerçek görevleri**, input/output yapısı ve güvenlik kuralları var.
+
+---
+
+### 1️⃣ DATA LAYER (VERİ TOPLAMA KATMANI)
+
+**Görev:** Tüm veri akışını topla, temizle, normalize et.
+
+#### Alt Modüller:
+
+* Market Data Collector (OHLCV, order book, funding rates)
+* News & Sentiment Collector
+* On-chain Data Collector
+* Macroeconomic & Events Collector (opsiyonel)
+
+#### Kurallar:
+
+* Her veri kaynağına güven skoru atanır.
+* Gecikme > threshold ise veri kullanılamaz.
+* Bozuk veri → sinyal üretimi durdurulur.
+
+---
+
+### 2️⃣ SIGNAL LAYER (SİNYAL ÜRETİM KATMANI)
+
+**Görev:** Ham verileri sinyale dönüştürmek.
+
+#### Alt Modüller:
+
+* Technical Indicator Engine
+* News Impact Scoring Engine
+* On-chain Signal Engine
+* Volatility Regime Detector
+
+#### Çıktı Formatı:
+
+```json
+{
+  "symbol": "BTCUSDT",
+  "technical_signal": "LONG",
+  "news_signal": "NEUTRAL",
+  "onchain_signal": "BULLISH",
+  "volatility_state": "HIGH",
+  "confidence": 0.67
+}
+```
+
+---
+
+### 3️⃣ AI DECISION ENGINE (KARAR BEYNİ)
+
+**Görev:** Tüm sinyalleri birleştirir, tek bir aksiyon üretir.
+
+#### Çıktı:
+
+```json
+{
+  "action": "OPEN_LONG",
+  "symbol": "BTCUSDT",
+  "confidence": 0.72,
+  "entry_range": [42150, 42300],
+  "stop_loss": 41750,
+  "take_profit": [42800, 43500],
+  "reasoning": "Trend bullish, on-chain accumulation, no negative news."
+}
+```
+
+#### Kurallar:
+
+* Confidence < 0.6 → işlem YOK.
+* Volatilite HIGH + confidence < 0.75 → işlem YOK.
+* AI **asla doğrudan işlem açmaz**, sadece önerir.
+
+---
+
+### 4️⃣ RISK ENGINE (NİHAİ OTORİTE)
+
+**Görev:** Tüm kararları filtreler, onaylar veya reddeder.
+
+#### Kontroller:
+
+* Günlük zarar limiti (%X)
+* Maksimum açık pozisyon sayısı
+* Maksimum toplam risk (% sermaye)
+* Korelasyon limiti (aynı yönde fazla pozisyon yok)
+* Volatiliteye göre lot küçültme
+* Haber kaynaklı risk artışı
+
+#### Yetki:
+
+> Risk Engine **her şeyi veto edebilir**, hiçbir şey onu aşamaz.
+
+---
+
+### 5️⃣ EXECUTION ENGINE (EMİR MOTORU)
+
+**Görev:** Onaylı işlemleri güvenli şekilde borsaya iletmek.
+
+#### Özellikler:
+
+* Limit → Market fallback
+* Slippage kontrolü
+* Retry mekanizması
+* Stop-loss ve take-profit **zorunlu**
+
+#### Kurallar:
+
+* Stop-loss olmadan emir açılmaz.
+* Emir başarıyla iletilmezse sistem rollback yapar.
+
+---
+
+### 6️⃣ MONITORING & CONTROL LAYER
+
+**Görev:** Tüm sistemi izler, kayıt altına alır, gerekirse durdurur.
+
+#### İçerik:
+
+* Real-time dashboard
+* Alert sistemi
+* Kill-switch
+* Manuel override (sadece durdurma / sermaye azaltma)
+
+---
+
+## 🔷 3. DOSYA VE SERVİS MİMARİSİ (GERÇEK YAPI)
+
+```
+/trading_system
+│
+├── config/
+│   ├── risk_rules.yaml
+│   ├── api_keys.env
+│   ├── system_limits.yaml
+│
+├── data_layer/
+│   ├── market_collector.py
+│   ├── news_collector.py
+│   ├── onchain_collector.py
+│   └── data_validator.py
+│
+├── signal_layer/
+│   ├── technical_engine.py
+│   ├── news_engine.py
+│   ├── onchain_engine.py
+│   ├── volatility_detector.py
+│   └── signal_fusion.py
+│
+├── ai_engine/
+│   ├── decision_model.py
+│   ├── confidence_model.py
+│   ├── reasoning_module.py
+│
+├── risk_engine/
+│   ├── position_sizer.py
+│   ├── exposure_controller.py
+│   ├── drawdown_controller.py
+│   ├── risk_gatekeeper.py
+│
+├── execution_engine/
+│   ├── exchange_connector.py
+│   ├── order_manager.py
+│   ├── slippage_controller.py
+│   └── execution_guard.py
+│
+├── backtesting/
+│   ├── simulator.py
+│   ├── performance_metrics.py
+│   └── validation_engine.py
+│
+├── paper_trading/
+│   ├── virtual_exchange.py
+│   ├── virtual_wallet.py
+│
+├── monitoring/
+│   ├── logger.py
+│   ├── alert_manager.py
+│   ├── dashboard.py
+│   └── kill_switch.py
+│
+└── main.py
+```
+
+---
+
+## 🔷 4. GELİŞTİRME AŞAMALARI (GERÇEK PROJE PLANI)
+
+### 🗓️ FAZ 1 – MİMARİ & KURALLAR (1 Hafta)
+
+* Sistem mimarisi netleştirme
+* Risk kurallarının yazılması
+* Veri kaynaklarının belirlenmesi
+
+---
+
+### 🗓️ FAZ 2 – DATA + SIGNAL KATMANI (1–2 Hafta)
+
+* Veri toplayıcıların yazılması
+* Teknik göstergelerin entegrasyonu
+* News + on-chain modülleri
+
+---
+
+### 🗓️ FAZ 3 – AI KARAR MOTORU (1 Hafta)
+
+* Model tasarımı
+* Confidence scoring
+* Reasoning yapısı
+
+---
+
+### 🗓️ FAZ 4 – RISK ENGINE (1 Hafta)
+
+* Position sizing algoritması
+* Drawdown & exposure limitleri
+* Kill-switch kuralları
+
+---
+
+### 🗓️ FAZ 5 – BACKTEST + PAPER TRADING (1–2 Hafta)
+
+* Gerçekçi simülasyon
+* Paper trading ortamı
+* Performans validasyonu
+
+---
+
+### 🗓️ FAZ 6 – CANLIYA GEÇİŞ (Kademeli)
+
+* %1 sermaye → %5 → %10 → %25 → %100
+* Her aşamada performans değerlendirmesi
+
+---
+
+## 🔷 5. ZORUNLU TESTLER (CANLIYA ÇIKMADAN ÖNCE)
+
+| Test Türü         | Açıklama                      |
+| ----------------- | ----------------------------- |
+| Unit Tests        | Her modül ayrı ayrı           |
+| Integration Tests | Katmanlar arası veri akışı    |
+| Stress Tests      | Crash, spike, pump-dump       |
+| Latency Tests     | API gecikmesi                 |
+| Chaos Tests       | Veri bozulması, API kapanması |
+| Risk Breach Tests | Limit aşımı senaryoları       |
+| Kill Switch Tests | Acil durdurma çalışıyor mu    |
+
+---
+
+## 🔷 6. KIRMIZI ÇİZGİLER (ASLA ÇİĞNENMEYECEK KURALLAR)
+
+* ❌ Stop-loss olmadan işlem yok
+* ❌ Risk motoru veto ederse işlem yok
+* ❌ Günlük zarar limiti aşılırsa sistem durur
+* ❌ Veri güvenilmezse sinyal üretimi durur
+* ❌ İnsan manuel işlem açamaz (sadece durdurabilir)
+
+---
+
+## 🔷 7. SENİN HEDEFİNLE TAM UYUMLULUK
+
+Bu sistem:
+
+* Senin adına **24 saat araştırır**
+* **Haberleri okur, analiz eder**
+* **Teknik ve on-chain verileri kontrol eder**
+* **Al/sat kararlarını kendisi verir**
+* Ama **kontrollü, risk öncelikli, sermaye koruma odaklıdır**
+
+---
+

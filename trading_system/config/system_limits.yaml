@@ -1,0 +1,198 @@
+# System-Wide Limits and Configuration
+
+# Data Sources Configuration
+data_sources:
+  market_data:
+    primary_source: "binance"
+    backup_sources: ["bybit", "okx"]
+    max_latency_ms: 1000  # 1 second max latency
+    reliability_threshold: 0.95  # 95% uptime required
+
+  news_sources:
+    primary_apis: ["cryptopanic", "newsapi"]
+    social_media: ["twitter", "reddit"]
+    trust_score_threshold: 0.7  # Minimum trust score
+    max_age_minutes: 60  # Ignore news older than 1 hour
+
+  onchain_sources:
+    blockchain_apis: ["glassnode", "nansen", "etherscan"]
+    whale_threshold_usd: 1000000  # $1M+ transactions
+    min_confirmations: 3
+
+# Strategy Universe
+strategies:
+  enabled_strategies:
+    - "mean_reversion"
+    - "trend_following"
+    - "breakout"
+    - "news_based"
+    - "onchain_based"
+
+  strategy_allocation:
+    max_strategies_active: 3
+    min_strategy_confidence: 0.65
+    strategy_diversification: true
+
+# Technical Indicators Configuration
+technical_indicators:
+  primary_indicators:
+    - name: "RSI"
+      period: 14
+      overbought: 70
+      oversold: 30
+
+    - name: "MACD"
+      fast_period: 12
+      slow_period: 26
+      signal_period: 9
+
+    - name: "EMA"
+      periods: [20, 50, 200]
+
+    - name: "BOLLINGER_BANDS"
+      period: 20
+      std_dev: 2
+
+    - name: "ATR"
+      period: 14
+
+    - name: "VOLUME"
+      ma_period: 20
+
+  # Signal generation rules
+  signal_rules:
+    min_confirming_indicators: 2  # At least 2 indicators must agree
+    conflict_resolution: "majority_vote"
+    volatility_filter: true
+
+# AI Decision Engine Settings
+ai_engine:
+  model_type: "ensemble"  # ensemble, neural_network, gradient_boosting
+
+  confidence_calculation:
+    method: "weighted_average"
+    weights:
+      technical: 0.4
+      news: 0.2
+      onchain: 0.2
+      momentum: 0.2
+
+  reasoning_required: true  # AI must explain decisions
+
+  decision_timeout_seconds: 10  # Max time for decision
+
+# Execution Engine Settings
+execution:
+  exchange: "binance"  # Primary exchange
+
+  order_types:
+    preferred: "limit"
+    fallback: "market"
+
+  slippage:
+    max_slippage_pct: 0.5  # 0.5% max slippage
+
+  retry_logic:
+    max_retries: 3
+    retry_delay_seconds: 2
+
+  fees:
+    maker_fee_pct: 0.02  # 0.02% maker fee
+    taker_fee_pct: 0.04  # 0.04% taker fee
+
+# Backtesting Configuration
+backtesting:
+  historical_data:
+    min_data_period_days: 730  # At least 2 years
+    timeframes: ["1h", "4h", "1d"]
+
+  simulation:
+    include_fees: true
+    include_slippage: true
+    simulate_latency: true
+    latency_ms: 100
+
+  validation_criteria:
+    min_sharpe_ratio: 1.5
+    max_drawdown_pct: 15.0
+    min_win_rate_pct: 45.0
+    min_trades: 1000
+
+# Paper Trading Configuration
+paper_trading:
+  virtual_capital_usd: 10000  # $10,000 virtual capital
+  real_time_data: true
+  simulate_order_execution: true
+  log_all_decisions: true
+
+# Monitoring & Alerts
+monitoring:
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+
+  log_retention_days: 90
+
+  alerts:
+    email_enabled: false
+    telegram_enabled: false
+    discord_enabled: false
+
+  performance_metrics:
+    calculate_interval_minutes: 60
+
+  dashboard:
+    update_interval_seconds: 5
+
+# System Health Checks
+health_checks:
+  api_connectivity:
+    check_interval_seconds: 30
+    timeout_seconds: 10
+
+  data_quality:
+    check_interval_minutes: 5
+    min_quality_score: 0.8
+
+  position_sync:
+    check_interval_minutes: 1
+
+# Performance Targets
+performance_targets:
+  target_monthly_return_pct: 5.0  # 5% monthly target
+  target_sharpe_ratio: 2.0
+  target_win_rate_pct: 55.0
+  max_acceptable_drawdown_pct: 8.0
+
+# Continuous Learning
+continuous_learning:
+  enabled: true
+
+  performance_review_days: 7  # Review every 7 days
+
+  strategy_retirement:
+    min_performance_period_days: 30
+    underperformance_threshold_pct: -5.0  # Retire if -5% over 30 days
+
+  strategy_promotion:
+    outperformance_threshold_pct: 10.0  # Promote if +10% over 30 days
+
+  parameter_tuning:
+    auto_tune: false  # Manual approval required
+    tuning_interval_days: 30
+
+# Security Settings
+security:
+  api_key_encryption: true
+
+  ip_whitelist:
+    enabled: false  # Enable in production
+    allowed_ips: []
+
+  withdrawal_permission: false  # NEVER allow withdrawals
+
+  two_factor_auth: true
+
+  rate_limiting:
+    max_requests_per_minute: 100
+
+# Environment
+environment: "development"  # development, paper_trading, production
