@@ -167,7 +167,11 @@ class FullAutonomousTradingSystem:
         self.load_monitoring_state()
 
     def load_state_from_db(self):
-        """Initialize stats and load open positions/performance from database"""
+        """Initialize stats and load open positions/performance from database.
+
+        Guard: balance deduction for locked funds only happens ONCE per position.
+        Subsequent calls (e.g. re-sync) use the 'skip duplicate' check inside the loop.
+        """
         # 1. Initialize Default Stats FIRST
         self.stats = {
             'cycles_completed': 0,
@@ -222,7 +226,7 @@ class FullAutonomousTradingSystem:
             
             for row in rows:
                 symbol = row[0]
-                
+
                 # Standardize symbol: Ensure it has /USDT for consistency with CCXT
                 if 'USDT' in symbol and '/' not in symbol:
                     # e.g. BTCUSDT -> BTC/USDT
@@ -230,15 +234,25 @@ class FullAutonomousTradingSystem:
                     logger.info(f"🔄 Standardizing symbol {symbol} -> {standard_symbol}")
                     symbol = standard_symbol
 
-                # Calculate size_usd if missing from DB (entry_price * quantity)
-                _raw_size_usd = row[8]
-                _entry_price  = row[2] or 0
-                _quantity     = row[3] or 0
-                _leverage     = row[4] or 1
-                if not _raw_size_usd or float(_raw_size_usd) <= 0:
-                    _raw_size_usd = _entry_price * _quantity / _leverage
+                # Skip if already loaded (prevent double-loading when called multiple times)
+                if symbol in self.positions:
+                    logger.debug(f"[STARTUP] {symbol} already in positions - skipping duplicate load")
+                    continue
+
+                _entry_price  = float(row[2] or 0)
+                _quantity     = float(row[3] or 0)
+                _leverage     = float(row[4] or 1)
+                _raw_size_usd = float(row[8] or 0)
+
+                # Calculate size_usd if missing or zero in DB
+                if _raw_size_usd <= 0:
+                    if _leverage > 0:
+                        _raw_size_usd = _entry_price * _quantity / _leverage
+                    else:
+                        _raw_size_usd = _entry_price * _quantity
                     if _raw_size_usd > 0:
                         logger.info(f"🔧 Calculated size_usd for {symbol}: ${_raw_size_usd:.2f}")
+
                 self.positions[symbol] = {
                     'side': row[1],
                     'entry_price': _entry_price,
@@ -247,16 +261,23 @@ class FullAutonomousTradingSystem:
                     'stop_loss': row[5],
                     'take_profit': row[6],
                     'entry_time': datetime.fromisoformat(row[7]) if isinstance(row[7], str) else row[7],
-                    'size_usd': float(_raw_size_usd or 0),
+                    'size_usd': _raw_size_usd,
                     'decision': {'action': row[1], 'confidence': 0.0, 'reasoning': 'Resumed from DB'}
                 }
-                # Account for locked funds
-                locked_funds = float(row[8] or 0)
-                if self.balance_usd >= locked_funds:
-                    self.balance_usd -= locked_funds
-                else:
-                    logger.warning(f"⚠️ Balance ${self.balance_usd:.2f} too low to account for resumed ${locked_funds:.2f} position in {symbol}")
-                
+
+                # FIX: locked_funds = calculated size_usd (not raw row[8] which may be 0)
+                locked_funds = _raw_size_usd
+                if locked_funds > 0:
+                    if self.balance_usd >= locked_funds:
+                        self.balance_usd -= locked_funds
+                        logger.info(f"[STARTUP] {symbol}: locked ${locked_funds:.2f} from balance → remaining ${self.balance_usd:.2f}")
+                    else:
+                        # Balance too low - position will still be tracked, no further deduction
+                        logger.warning(
+                            f"⚠️ Balance ${self.balance_usd:.2f} too low for resumed ${locked_funds:.2f} "
+                            f"position in {symbol} - tracking without deduction"
+                        )
+
             logger.info(f"✅ Resumed {len(self.positions)} active positions from database.")
 
             # ── STARTUP VALIDATION: Check live prices for resumed positions ──────
@@ -626,25 +647,37 @@ class FullAutonomousTradingSystem:
                 }
 
                 # AI'nin geçmiş verilerden öğrenmesi
-                decision = self.ai_engine.make_trading_decision(
-                    symbol=symbol,
-                    current_price=closes[-1],
-                    indicators={
-                        'rsi': rsi,
-                        'sma_20': sma_20,
-                        'sma_50': sma_50,
-                        'price_change_24h_pct': price_change_7d / 7
-                    },
-                    market_context={
-                        'trend': 'up' if sma_20 > sma_50 else 'down',
-                        'volatility': 'high' if abs(price_change_7d) > 10 else 'low'
-                    },
-                    portfolio_state={
-                        'balance_usd': self.balance_usd,
-                        'open_positions': len(self.positions),
-                        'max_positions': self.max_positions
-                    }
-                )
+                # NOT: make_trading_decision yerine doğrudan LocalAI analizi kullanıyoruz
+                # böylece confirmation_counts kirletilmiyor ve gerçek pozisyon açılmıyor
+                decision = None
+                local_eng = getattr(self.ai_engine, 'engines', {}).get('local')
+                if local_eng and hasattr(local_eng, 'make_trading_decision'):
+                    try:
+                        decision = local_eng.make_trading_decision(
+                            symbol=symbol,
+                            current_price=closes[-1],
+                            indicators={
+                                'rsi': rsi,
+                                'sma_20': sma_20,
+                                'sma_50': sma_50,
+                                'price_change_24h_pct': price_change_7d / 7
+                            },
+                            market_context={
+                                'trend': 'up' if sma_20 > sma_50 else 'down',
+                                'volatility': 'high' if abs(price_change_7d) > 10 else 'low'
+                            },
+                            portfolio_state={
+                                'balance_usd': self.balance_usd,
+                                'open_positions': len(self.positions),
+                                'max_positions': self.max_positions
+                            }
+                        )
+                        # Tarihsel analiz için confirmation_counts'ı sıfırla
+                        # (bu pre-warm kararları gerçek sinyaller değil)
+                        if hasattr(local_eng, '_confirmation_counts'):
+                            local_eng._confirmation_counts.clear()
+                    except Exception as _hist_e:
+                        logger.debug(f"Historical pattern AI error for {symbol}: {_hist_e}")
 
                 if decision:
                     patterns_learned += 1
@@ -2290,17 +2323,48 @@ class FullAutonomousTradingSystem:
         """Save current state to autonomous_stats.json for the dashboard"""
         try:
             # ── STATE PROTECTION: If memory is empty but DB has open trades, re-sync ──
+            # NOTE: load_state_from_db() is NOT called here to avoid double-deducting
+            # locked_funds from balance. Instead we do a lightweight re-sync.
             if not self.positions:
                 try:
                     from db_utils import get_db_connection
-                    conn = get_db_connection()
-                    cursor = conn.cursor()
-                    cursor.execute("SELECT COUNT(*) FROM trades WHERE LOWER(status)='open'")
-                    db_open_count = cursor.fetchone()[0]
-                    if db_open_count > 0:
-                        logger.warning(f"🛡️ State Protection: Memory has 0 positions but DB has {db_open_count}. Re-syncing...")
-                        self.load_state_from_db()
-                    conn.close()
+                    conn_sp = get_db_connection()
+                    cursor_sp = conn_sp.cursor()
+                    cursor_sp.execute(
+                        "SELECT symbol, side, entry_price, quantity, leverage, stop_loss, take_profit, created_at, size_usd "
+                        "FROM trades WHERE LOWER(status)='open'"
+                    )
+                    sp_rows = cursor_sp.fetchall()
+                    conn_sp.close()
+                    if sp_rows:
+                        logger.warning(
+                            f"🛡️ State Protection: Memory has 0 positions but DB has {len(sp_rows)}. "
+                            "Re-loading positions (no balance deduction - positions already counted)."
+                        )
+                        for sp_row in sp_rows:
+                            sym = sp_row[0]
+                            if 'USDT' in sym and '/' not in sym:
+                                sym = sym.replace('USDT', '/USDT')
+                            if sym in self.positions:
+                                continue
+                            _ep  = float(sp_row[2] or 0)
+                            _qty = float(sp_row[3] or 0)
+                            _lev = float(sp_row[4] or 1)
+                            _sz  = float(sp_row[8] or 0)
+                            if _sz <= 0:
+                                _sz = _ep * _qty / max(_lev, 1)
+                            self.positions[sym] = {
+                                'side': sp_row[1],
+                                'entry_price': _ep,
+                                'quantity': _qty,
+                                'leverage': _lev,
+                                'stop_loss': sp_row[5],
+                                'take_profit': sp_row[6],
+                                'entry_time': datetime.fromisoformat(sp_row[7]) if isinstance(sp_row[7], str) else sp_row[7],
+                                'size_usd': _sz,
+                                'decision': {'action': sp_row[1], 'confidence': 0.0, 'reasoning': 'Re-synced from DB'},
+                            }
+                        logger.info(f"🛡️ State Protection: Re-synced {len(self.positions)} positions.")
                 except Exception as sync_e:
                     logger.error(f"State Protection error: {sync_e}")
 
